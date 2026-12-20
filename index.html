@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자기소개서 코칭 노트</title>
+<meta name="claude:search" content="학생이 입사지원서와 자기소개서를 단계별로 작성하는 코칭 대시보드. 기본 정보와 학력·자격·활동을 입력하고, 성장배경·성격 및 장단점·학교생활·지원동기 및 포부를 항목별 한 페이지씩 코치 안내와 글자 수·표현 점검을 받으며 쓰고, 1분 면접 스피치 원고를 타이머로 연습한다. 완성본을 Word와 PDF로 저장하거나 Gmail로 보낼 수 있는 파란색 워크북형 화면.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE everyday coaching for students: warm, plain, encouraging
+   IDEA a consultant's application workbook: one form item per sheet, the coach's margin note beside it
+   PICTURE the progress ring and the coach's live message in the blue band, the sheet itself below
+   COLOUR cobalt blue field, white paper, coral accent for what needs attention
+   TYPE Pretendard, heavy titles
+   LAYOUT compact blue band, one sheet per page with coach card left and writing right; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7ff,#0a1230);--paper:light-dark(#ffffff,#111c44);--ink:light-dark(#0f1a33,#e8eeff);--mute:light-dark(#5a6888,#a3b1d6);--line:light-dark(#d6e0f5,#26386f);--blue:#1748d0;--blt:light-dark(#1748d0,#8fb0ff);--deep:light-dark(#0e2e8c,#0b1f66);--sky:light-dark(#e8efff,#18275a);--acc:#ff6b3d;--accs:light-dark(#fff0ea,#3a1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+input,textarea,select,button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff;padding:clamp(18px,2.6vw,30px) max(5vw,16px)}
+.top-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 28px;align-items:center}
+.prog{font-size:14px;opacity:.85;margin-bottom:6px}
+.top h1{font-size:clamp(30px,4vw,42px);font-weight:800}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:0 16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn:focus-visible,.add:focus-visible,.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.top .btn{border-color:transparent;background:#fff;color:#0f1a33}
+.top .btn.acc{background:var(--acc);color:#fff}
+.top .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.saved{font-size:13px;opacity:.85}
+.hero{display:grid;grid-template-columns:auto minmax(0,320px);gap:14px;align-items:center;background:var(--deep);border-radius:18px;padding:14px 16px}
+.ring{width:104px;height:104px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:800;line-height:1}
+.ring b small{font-size:12px;font-weight:600;opacity:.85;margin-top:5px}
+.coach{background:#fff;color:#0f1a33;border-radius:14px 14px 14px 4px;padding:12px 14px}
+.coach .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#1748d0;margin-bottom:2px}
+.coach .who i{width:24px;height:24px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+.coach p{margin:0;font-size:15px;font-weight:600;line-height:1.5}
+.chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.chips a{display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:14px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.12)}
+.chips a::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #fff}
+.chips a.done::before{background:var(--acc);border-color:var(--acc)}
+.chips a[aria-current=page]{background:#fff;color:#1748d0;font-weight:800}
+.chips a[aria-current=page]::before{border-color:#1748d0}
+.chips a[aria-current=page].done::before{border-color:var(--acc)}
+@media(max-width:860px){.top-in{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:auto minmax(0,1fr)}}
+@media(max-width:420px){.ring{width:84px;height:84px}.ring b{font-size:22px}}
+</style>
+<header class="top">
+  <div class="top-in">
+    <div>
+      <div class="prog">자기소개서 코칭 수업 · 입사지원서 &amp; 자기소개서</div>
+      <h1>자기소개서 코칭 노트</h1>
+      <div class="tools">
+        <button class="btn acc" id="b-docx" type="button">Word로 저장</button>
+        <button class="btn" id="b-pdf" type="button">PDF로 저장</button>
+        <button class="btn ghost" id="b-sample" type="button">예시로 채워 보기</button>
+        <button class="btn ghost" id="b-reset" type="button">모두 지우기</button>
+        <span class="saved" id="saved">이 브라우저에 자동 저장돼요</span>
+      </div>
+    </div>
+    <div class="hero">
+      <div class="ring" aria-label="작성 진행률">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="12"/><circle id="ring-arc" cx="60" cy="60" r="50" fill="none" stroke="#ff6b3d" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400" style="transition:stroke-dasharray .5s;opacity:0"/></svg>
+        <b><span><span id="pct">0</span>%</span><small>완성도</small></b>
+      </div>
+      <div class="coach" role="status" aria-live="polite"><div class="who"><i>코치</i>지금 할 일</div><p id="coach-msg">지원분야부터 적어 볼까요?</p></div>
+    </div>
+    <nav class="chips" id="chips" aria-label="작성 단계"></nav>
+  </div>
+</header>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:26px max(5vw,16px) 56px}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.6vw,30px)}
+.sheet[hidden]{display:none}
+.sh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.num{min-width:44px;height:44px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;padding:0 10px}
+.sh h2{font-size:clamp(24px,3vw,30px);font-weight:800}
+.sh .kind{color:var(--mute);font-size:15px;font-weight:600}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:22px;align-items:start}
+.tipc{background:var(--sky);border-radius:16px;padding:18px;position:sticky;top:14px}
+.tipc h3{font-size:16px;color:var(--blt);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.tipc h3 i{width:24px;height:24px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:11px}
+.tipc p{margin:0 0 12px;font-size:15px}
+.tipc ol,.tipc ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+.tipc li{margin-bottom:3px}
+.tipc .bad{border-top:1px solid color-mix(in srgb,var(--blt) 25%,transparent);padding-top:10px}
+.tipc .bad b{color:var(--acc)}
+h4{font-size:17px;margin:20px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h4:first-child{margin-top:0}
+.fl{display:block;font-size:14px;font-weight:700;color:var(--mute);margin:0 0 5px}
+.in{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:10px 12px;font-size:16px;min-height:46px}
+textarea.in{resize:vertical;min-height:70px;line-height:1.6}
+.in:focus{outline:3px solid color-mix(in srgb,var(--blue) 45%,transparent);border-color:var(--blue)}
+.in::placeholder{color:color-mix(in srgb,var(--mute) 70%,transparent)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.f{margin-bottom:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:color-mix(in srgb,var(--sky) 35%,var(--paper));margin-bottom:10px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ch strong{font-size:15px;margin-right:auto}
+.add{min-height:44px;border:2px dashed color-mix(in srgb,var(--blue) 55%,transparent);background:transparent;color:var(--blt);border-radius:12px;font-weight:800;cursor:pointer;padding:0 16px}
+.add:hover{background:var(--sky)}
+.del{min-height:36px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:0 12px;cursor:pointer;font-size:14px;color:var(--mute);display:inline-flex;align-items:center;text-decoration:none}
+.del:hover{border-color:var(--acc);color:var(--acc)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:0 14px;cursor:pointer;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.photo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:14px}
+.ph{width:120px;height:160px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--mute);overflow:hidden;background:var(--paper)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.pnum{color:var(--mute);font-size:14px;font-weight:700}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.tipc{position:static}}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.pager .pnum{order:-1;width:100%;text-align:center}.pager>*{flex:1 1 auto;justify-content:center}}
+</style>
+<main id="main"></main>
+
+<style>
+.meter{margin-top:10px}
+.bar{height:12px;border-radius:999px;background:var(--line);position:relative;overflow:hidden}
+.bar u{position:absolute;top:0;bottom:0;left:72.7%;width:18.2%;background:color-mix(in srgb,var(--acc) 25%,transparent)}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--blue);border-radius:999px;transition:width .3s}
+.bar i.over{background:var(--acc)}
+.mtxt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:6px;color:var(--mute)}
+.mtxt b{color:var(--ink)}
+.checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ck{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--accs);color:var(--acc);font-weight:700}
+.ck.ok{background:var(--sky);color:var(--blt)}
+.ref{font-size:14px;color:var(--mute);background:var(--sky);border-radius:10px;padding:8px 12px;margin-bottom:12px}
+.ref b{color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px;margin-bottom:8px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum b{display:block;font-size:15px}
+.sum span{font-size:14px;color:var(--mute)}
+.sum .ok{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.sum .no{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.confirm{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:12px;padding:14px;font-weight:700}
+.confirm input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.sp-row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.sp-row b{display:block;font-size:16px}
+.sp-row small{color:var(--mute);font-size:13px}
+.script{background:var(--sky);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.85;white-space:pre-wrap;min-height:90px}
+.script:empty::before{content:'위 다섯 칸을 채우면 여기에 말할 원고가 이어져 나와요.';color:var(--mute);font-size:15px}
+.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--blue);color:#fff;border-radius:16px;padding:14px 18px;margin:14px 0}
+.tdig{font-size:clamp(40px,6vw,54px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.tdig.warn{color:#ffd2c2}
+.timer p{margin:0 0 8px;font-size:15px;opacity:.9}
+.timer .btn{border-color:transparent;background:#fff;color:#0f1a33}
+.timer .btn.acc{background:var(--acc);color:#fff}
+.pchk{display:flex;flex-wrap:wrap;gap:8px}
+.pchk label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;cursor:pointer}
+.pchk input{width:18px;height:18px;accent-color:var(--blue)}
+@media(max-width:600px){.sp-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+.foot{background:var(--deep);color:#fff;padding:28px max(5vw,16px)}
+.foot-in{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.copy{font-size:14px;line-height:1.7}
+.copy b{font-size:15px}
+.copy a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot .btn{border-color:transparent;background:#fff;color:#0f1a33}
+.foot .btn.acc{background:var(--acc);color:#fff}
+.foot .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:12px;font-weight:700;transition:transform .3s;z-index:11;max-width:calc(100% - 32px);visibility:hidden}
+.toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
+.dlg{position:fixed;inset:0;background:rgba(5,12,40,.5);display:none;place-items:center;z-index:10;padding:16px}
+.dlg.on{display:grid}
+.dlg>div{background:var(--paper);border-radius:16px;padding:22px;max-width:460px}
+.dlg p{margin:0 0 14px;font-weight:600}
+.dlg h3{font-size:20px;margin-bottom:6px}
+.dlg .sub{color:var(--mute);font-size:14px;font-weight:500}
+.dlg ol{margin:0 0 14px;padding-left:20px;line-height:1.7}
+.dlg li{margin-bottom:8px}
+.addr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--sky);border-radius:10px;padding:8px 12px}
+@media(max-width:600px){.foot-in{flex-direction:column;align-items:flex-start}}
+</style>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="copy"><b>© 2026 ACCL x 바른교육에이전시</b><br><a href="mailto:acclhigh@gmail.com">acclhigh@gmail.com</a> · <a href="https://accl.kr" target="_blank" rel="noopener">accl.kr</a></div>
+    <div class="tools" style="margin:0">
+      <button class="btn acc" id="f-docx" type="button">Word로 저장</button>
+      <button class="btn" id="f-pdf" type="button">PDF로 저장</button>
+      <a class="btn ghost gsend" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=acclhigh%40gmail.com" target="_blank" rel="noopener">파일 전송</a>
+    </div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="dlg" id="mail" role="dialog" aria-modal="true" aria-labelledby="mail-t"><div>
+  <h3 id="mail-t">Gmail 작성 창을 열었어요</h3><p class="sub">받는 사람 acclhigh@gmail.com, 제목, 본문이 채워져 있어요. 파일은 자동으로 붙지 않으니 아래 순서대로 보내 주세요.</p>
+  <ol>
+    <li>보낼 파일을 저장해요.<div class="tools" style="margin-top:6px"><button class="btn acc" id="m-docx" type="button">Word로 저장</button><button class="btn" id="m-pdf" type="button">PDF로 저장</button></div></li>
+    <li>Gmail 창에서 클립 모양(파일 첨부)을 눌러 저장한 파일을 붙이고 보내면 끝이에요.<div class="tools" style="margin-top:6px"><a class="btn" id="m-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=acclhigh%40gmail.com" target="_blank" rel="noopener">Gmail 다시 열기</a></div></li>
+  </ol>
+  <div class="addr"><span>Gmail이 안 열리면</span><a class="del" id="m-open" href="mailto:acclhigh@gmail.com">다른 메일 앱으로</a><button class="del" id="m-copy" type="button">주소 복사</button></div>
+  <div class="tools"><button class="btn" id="m-close" type="button">닫기</button></div>
+</div></div>
+<div class="dlg" id="dlg"><div style="max-width:380px"><p id="dlg-msg"></p><div class="tools" style="margin:0"><button class="btn acc" id="dlg-ok" type="button">확인</button><button class="btn" id="dlg-no" type="button">취소</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+{
+const KEY = 'resume-coach-note-v1';
+const MAIL = 'acclhigh@gmail.com';
+const LIMITS = [300, 500, 700, 1000];
+const ESSAYS = [
+  { id: 'growth', name: '성장배경', see: '인사담당자는 가족 소개가 아니라 <b>지금의 나를 만든 가치관이 어디서 왔는지</b>를 봐요. 장면 하나를 깊게 쓰면 충분해요.',
+    order: ['[소제목] 나를 보여 주는 한 문장', '계기가 된 장면 하나 (언제, 무엇을)', '그때 깨달은 점', '그 뒤 달라진 행동·습관', '지원 직무와의 연결'],
+    bad: ['“저는 ○○에서 2남 1녀 중…”으로 시작', '화목한 가정, 엄하신 아버지 같은 상투어', '어릴 적 이야기만 하고 끝나는 글'],
+    prompts: [['a', '나에게 영향을 준 사람·사건 하나', '예: 중2 때 할아버지 라디오를 직접 고쳐 본 일'], ['b', '그때 무엇을 했고, 무엇이 어려웠나요?', '예: 2주 동안 설명서를 보며 회로를 살폈고 세 번 실패함'], ['c', '그 경험으로 배운 점', '예: 원인을 하나씩 확인하면 문제는 풀린다'], ['d', '지금의 행동·습관과 직무 연결', '예: 실습 때 측정값을 기록하며 원인을 좁히는 습관 → 검사 업무']],
+    title: '예: [고장 난 라디오가 알려 준 끈기]' },
+  { id: 'persona', name: '성격 및 장단점', see: '장점은 <b>직무에 필요한 것 하나 + 증거가 되는 사례</b>, 단점은 <b>치명적이지 않은 것 + 고치려고 한 노력과 변화</b>까지 써야 해요.',
+    order: ['[소제목] 장점을 한 줄로', '장점과 그것을 보여 주는 사례(숫자)', '단점 솔직하게 하나', '단점을 고치려는 노력', '지금의 변화와 입사 후 태도'],
+    bad: ['“성실하고 책임감이 강합니다”처럼 형용사만 나열', '“완벽주의라서…” 같은 포장된 단점', '지각·거짓말처럼 직무에 치명적인 단점'],
+    prompts: [['a', '나의 장점 (직무와 관련된 것 하나)', '예: 작업 과정을 기록하는 꼼꼼함'], ['b', '장점을 증명하는 사례·숫자', '예: 실습 노트 정리로 실습 평가 반 1등'], ['c', '나의 단점', '예: 꼼꼼함이 지나쳐 작업 속도가 느림'], ['d', '단점을 고친 노력과 변화', '예: 목표 시간을 정해 연습 → 납땜 과제 40분에서 25분']],
+    title: '예: [기록하는 꼼꼼함, 속도를 더하는 중]' },
+  { id: 'school', name: '학교생활', see: '전공 수업, 실습, 자격증, 동아리, 출결 중 <b>직무와 이어지는 경험 1~2개</b>를 골라 맡은 역할과 결과를 보여 주세요. 출결은 성실함의 가장 강한 증거예요.',
+    order: ['[소제목] 학교생활의 핵심 한 줄', '활동과 나의 역할', '어려웠던 점과 해결 과정', '결과 (수상, 자격, 숫자)', '현장에서 쓸 수 있는 역량'],
+    bad: ['활동 이름만 나열하는 글', '“열심히 참여했습니다”로 끝나는 문장', '팀이 한 일과 내가 한 일이 구분되지 않는 글'],
+    prompts: [['a', '대표 활동 (동아리, 실습, 대회, 자격증 등)', '예: 전자 동아리 팀장, 자동 화분 물주기 장치 제작'], ['b', '나의 역할과 어려웠던 점', '예: 센서 값이 불안정해 장치가 자주 멈춤'], ['c', '해결 과정과 결과 (숫자로)', '예: 측정 데이터로 배선 불량을 찾아 일주일 연속 작동, 교내 대회 은상'], ['d', '출결·성실함 또는 배운 직무 역량', '예: 3년 개근, 전자기기기능사 취득']],
+    title: '예: [3년 개근과 전자 동아리 팀장 경험]' },
+  { id: 'motive', name: '지원동기 및 입사 후 포부', see: '“왜 이 회사, 이 직무인가”에 <b>회사를 조사한 흔적</b>과 <b>내가 준비한 것</b>으로 답하고, 포부는 <b>1년·3년·장기</b>처럼 구체적인 계획으로 쓰세요.',
+    order: ['[소제목] 회사에서 하고 싶은 일', '이 회사에 관심을 갖게 된 계기 (조사한 내용)', '이 직무를 위해 준비한 것', '입사 후 1년·3년 목표', '장기적으로 되고 싶은 모습'],
+    bad: ['“뽑아 주신다면 열심히 하겠습니다”', '회사 이름만 바꾸면 어디에나 낼 수 있는 글', '“어릴 때부터 꿈이었습니다”처럼 근거 없는 동기'],
+    prompts: [['a', '지원 회사와 그 회사를 고른 이유 (조사한 내용)', '예: ○○전자, 정밀 전자부품 제조, 설명회에서 들은 불량 제로 목표'], ['b', '이 직무를 위해 준비한 것', '예: 전자기기기능사, 멀티미터·오실로스코프 측정 실습'], ['c', '입사 후 1년·3년 목표', '예: 1년 검사 공정 숙련, 3년 품질 자격증 취득'], ['d', '장기 목표 (어떤 전문가가 될까)', '예: 후배에게 기술을 가르치는 현장 전문가']],
+    title: '예: [작은 부품 하나의 품질을 책임지는 사람]' },
+];
+const PAGES = [['p1', '기본 정보', '입사지원서 1'], ['p2', '학력·자격·활동', '입사지원서 2'], ...ESSAYS.map((e, i) => ['e' + (i + 1), e.name, `자기소개서 ${i + 1}/4`]), ['sp', '1분 면접 스피치', '면접 준비'], ['fin', '최종 점검', '마무리']];
+const SPEECH = [['p1', '인사', '5초 · 약 25자', '안녕하십니까, ○○전자 생산직에 지원한 김민준입니다.'], ['p2', '나를 한마디로', '10초 · 약 50자', '저는 끝까지 원인을 찾는 사람입니다.'], ['p3', '증거가 되는 경험', '25초 · 약 125자', '경험 하나와 숫자 하나: 무엇을, 어떻게 해서, 결과가 어땠는지'], ['p4', '지원동기·직무 연결', '12초 · 약 60자', '그 강점이 이 회사, 이 직무에서 왜 필요한지'], ['p5', '마무리', '8초 · 약 40자', '입사 후 다짐 한 문장과 감사 인사']];
+const WEAK = [[/\d\s*남\s*\d\s*녀|화목한\s*가정|엄하신|자상하신|에서\s*태어나/, '상투적인 가족 소개'], [/열심히\s*하겠|최선을\s*다하겠|뽑아\s*주|뽑아만/, '“열심히 하겠습니다”류 다짐'], [/어릴\s*(때|적)부터/, '근거 없는 “어릴 때부터”'], [/완벽주의/, '포장된 단점(완벽주의)']];
+const blank = {
+  edu: () => ({ period: '', school: '', status: '졸업예정', major: '' }),
+  awards: () => ({ name: '', grade: '', date: '', org: '' }),
+  certs: () => ({ name: '', level: '', date: '', issuer: '' }),
+  vols: () => ({ period: '', name: '', org: '', hours: '' }),
+  acts: () => ({ name: '', period: '' }),
+};
+const fresh = () => ({ basic: { field: '', nameKo: '', nameHanja: '', birth: '', gender: '', addr: '', email: '', phone: '', emergency: '', hobby: '', talent: '' }, photo: '',
+  edu: [blank.edu(), blank.edu()], awards: [blank.awards(), blank.awards()], certs: [blank.certs(), blank.certs()], vols: [blank.vols(), blank.vols()], acts: [blank.acts(), blank.acts(), blank.acts()],
+  essays: Object.fromEntries(ESSAYS.map(e => [e.id, { title: '', body: '', a: '', b: '', c: '', d: '' }])), limit: 500, confirm: false, company: '', speech: { p1: '', p2: '', p3: '', p4: '', p5: '', c1: false, c2: false, c3: false } });
+let S = fresh();
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const get = (o, k) => k.split('.').reduce((a, p) => a?.[p], o);
+const set = (o, k, v) => { const ps = k.split('.'); const last = ps.pop(); ps.reduce((a, p) => a[p], o)[last] = v; };
+const v = x => String(x ?? '').trim();
+const has = x => v(x).length > 0;
+const merge = (base, x) => { if (!x || typeof x !== 'object') return base; for (const k in base) { if (!(k in x)) continue; if (Array.isArray(base[k])) { if (Array.isArray(x[k])) base[k] = x[k].map(it => Object.assign(blank[k] ? blank[k]() : {}, it)); } else if (base[k] && typeof base[k] === 'object') merge(base[k], x[k]); else base[k] = x[k]; } return base; };
+const ip = (k, label, ph, type = 'text') => `<div class="f"><label class="fl" for="i-${k}">${label}</label><input class="in" id="i-${k}" data-k="${k}" type="${type}" placeholder="${esc(ph)}" value="${esc(get(S, k))}"></div>`;
+const ta = (k, label, ph, rows = 2) => `<div class="f"><label class="fl" for="i-${k}">${label}</label><textarea class="in" id="i-${k}" data-k="${k}" rows="${rows}" placeholder="${esc(ph)}">${esc(get(S, k))}</textarea></div>`;
+const tip = (title, body) => `<aside class="tipc"><h3><i>코치</i>${title}</h3>${body}</aside>`;
+const pager = i => { const prev = PAGES[i - 1], next = PAGES[i + 1];
+  return `<div class="pager">${prev ? `<button class="btn" type="button" data-go="${prev[0]}">← ${prev[1]}</button>` : '<span></span>'}<span class="pnum">${i + 1} / ${PAGES.length}</span>${next ? `<button class="btn acc" type="button" data-go="${next[0]}">다음: ${next[1]} →</button>` : `<div class="tools" style="margin:0"><button class="btn" id="p-docx" type="button">Word로 저장</button><a class="btn acc gsend" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=acclhigh%40gmail.com" target="_blank" rel="noopener">파일 전송</a></div>`}</div>`; };
+const head = i => `<div class="sh"><div class="num">${i + 1}</div><h2>${PAGES[i][1]}</h2><span class="kind">${PAGES[i][2]}</span></div>`;
+
+function list(name, title, fields, addLabel) {
+  return `<h4>${title} <button class="add" type="button" data-add="${name}">+ ${addLabel}</button></h4>` + S[name].map((r, i) => `<div class="card"><div class="ch"><strong>${title} ${i + 1}</strong>${S[name].length > 1 ? `<button class="del" type="button" data-del="${name}" data-i="${i}">삭제</button>` : ''}</div>
+    <div class="g4">${fields.map(([k, l, ph]) => k === 'status' ? `<div class="f"><label class="fl" for="i-${name}.${i}.status">${l}</label><select class="in" id="i-${name}.${i}.status" data-k="${name}.${i}.status">${['졸업', '졸업예정', '재학', '중퇴'].map(o => `<option ${r.status === o ? 'selected' : ''}>${o}</option>`).join('')}</select></div>` : ip(`${name}.${i}.${k}`, l, ph)).join('')}</div></div>`).join('');
+}
+function pageP1() {
+  return `<section class="sheet" id="p1">${head(0)}<div class="cols">
+  ${tip('인사담당자의 첫 5초', `<p>지원서는 <b>오타 없음, 빈칸 없음, 단정함</b>만으로도 절반은 통과해요.</p><ul><li>지원분야는 채용공고에 적힌 이름 그대로</li><li>사진은 최근 3개월 안의 단정한 교복 사진</li><li>이메일 아이디는 이름이 드러나게 (장난스러운 아이디는 감점)</li><li>비상연락처는 보호자 번호와 관계까지</li><li>취미·특기는 “독서”보다 “전자기기 분해·수리”처럼 구체적으로</li></ul>`)}
+  <div>
+    <h4>지원 정보</h4>
+    <div class="g2">${ip('basic.field', '지원분야', '예: 생산직(전자부품 조립·검사)')}${ip('company', '지원 회사', '예: ○○전자 (자기소개서에 사용)')}</div>
+    <h4>인적 사항</h4>
+    <div class="photo"><div class="ph" id="ph">${S.photo ? `<img src="${esc(S.photo)}" alt="증명사진">` : '교복 사진<br>3 : 4'}</div>
+      <div><label class="btn" for="photo-in" style="cursor:pointer">사진 올리기</label><input id="photo-in" type="file" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px">
+      ${S.photo ? '<button class="del" type="button" id="photo-del" style="margin-left:6px">사진 지우기</button>' : ''}<p class="fl" style="margin-top:8px;font-weight:500">사진은 3:4 비율로 맞춰져 Word·PDF에 들어가요.</p></div></div>
+    <div class="g2">${ip('basic.nameKo', '성명 (한글)', '홍길동')}${ip('basic.nameHanja', '성명 (한자)', '洪吉童')}${ip('basic.birth', '생년월일', '2008.03.15')}
+      <div class="f"><span class="fl">성별</span><div class="seg">${['남', '여'].map(g => `<button type="button" data-gender="${g}" aria-pressed="${S.basic.gender === g}">${g}</button>`).join('')}</div></div></div>
+    ${ip('basic.addr', '주소', '도로명 주소')}
+    <div class="g2">${ip('basic.email', 'E-Mail', 'name@example.com', 'email')}${ip('basic.phone', '핸드폰', '010-0000-0000', 'tel')}${ip('basic.emergency', '비상연락처', '010-0000-0000 (어머니)')}<span></span>${ip('basic.hobby', '취미', '예: 고장 난 소형 가전 분해·수리')}${ip('basic.talent', '특기', '예: 납땜, 회로 측정')}</div>
+  </div></div>${pager(0)}</section>`;
+}
+function pageP2() {
+  return `<section class="sheet" id="p2">${head(1)}<div class="cols">
+  ${tip('빈칸보다 정확하게', `<ul><li><b>학력</b>: 중학교 졸업, 고등학교 졸업예정까지. 기간은 “2024.03 ~ 2027.02”처럼</li><li><b>수상</b>: 교내 상도 충분해요. 상 이름과 등급을 정확히</li><li><b>자격</b>: 자격증에 적힌 정식 명칭과 발행처(예: 한국산업인력공단). 취득일은 Q-Net에서 확인</li><li><b>봉사</b>: 1365·VMS 확인서의 누계시간 그대로</li><li><b>학교활동</b>: 동아리, 학생회, 방과후, 현장실습 등. 맡은 역할을 괄호로 (예: 전자 동아리(팀장))</li></ul><p class="bad"><b>주의</b> 지원서는 마지막에 “허위 사실이 없음”을 확인해요. 부풀린 내용은 면접에서 바로 드러나요.</p>`)}
+  <div>
+    ${list('edu', '학력', [['period', '재학기간', '2024.03 ~ 2027.02'], ['school', '학교명', '○○공업고등학교'], ['status', '졸업구분'], ['major', '전공(계열)', '전자과']], '학력 추가')}
+    ${list('awards', '수상', [['name', '수상명', '교내 과학탐구대회'], ['grade', '등급(위)', '은상'], ['date', '수상연월일', '2025.11.20'], ['org', '수여기관', '○○공업고등학교장']], '수상 추가')}
+    ${list('certs', '자격', [['name', '자격증명', '전자기기기능사'], ['level', '급수', '-'], ['date', '취득일', '2026.06.10'], ['issuer', '발행처', '한국산업인력공단']], '자격증 추가')}
+    ${list('vols', '봉사', [['period', '일자 또는 기간', '2025.07 ~ 2025.12'], ['name', '봉사활동 명', '학습 도우미'], ['org', '봉사활동 기관', '○○지역아동센터'], ['hours', '누계시간', '24시간']], '봉사 추가')}
+    <h4>학교활동 <button class="add" type="button" data-add="acts">+ 활동 추가</button></h4>
+    ${S.acts.map((r, i) => `<div class="card"><div class="ch"><strong>학교활동 ${i + 1}</strong>${S.acts.length > 1 ? `<button class="del" type="button" data-del="acts" data-i="${i}">삭제</button>` : ''}</div><div class="g2">${ip(`acts.${i}.name`, '활동명', '전자 동아리(팀장)')}${ip(`acts.${i}.period`, '활동기간', '2025.03 ~ 2026.02')}</div></div>`).join('')}
+  </div></div>${pager(1)}</section>`;
+}
+function pageEssay(n) {
+  const e = ESSAYS[n], i = n + 2, k = `essays.${e.id}`;
+  const ref = e.id === 'school' ? (() => { const items = [...S.acts.filter(a => has(a.name)).map(a => a.name), ...S.certs.filter(c => has(c.name)).map(c => c.name), ...S.awards.filter(a => has(a.name)).map(a => `${a.name} ${a.grade}`)]; return items.length ? `<div class="ref">지원서에 적은 재료: <b>${items.map(esc).join(' · ')}</b></div>` : ''; })()
+    : e.id === 'motive' ? `<div class="ref">지원 회사 <b>${esc(v(S.company) || '(1페이지에서 입력)')}</b> · 지원분야 <b>${esc(v(S.basic.field) || '(1페이지에서 입력)')}</b></div>` : '';
+  return `<section class="sheet" id="e${n + 1}">${head(i)}
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 16px"><span class="fl" style="margin:0">항목당 글자 수 (회사 양식에 맞추세요)</span><div class="seg">${LIMITS.map(l => `<button type="button" data-limit="${l}" aria-pressed="${S.limit === l}">${l}자</button>`).join('')}</div></div>
+  <div class="cols">
+  ${tip('이 항목에서 보는 것', `<p>${e.see}</p><b style="font-size:15px">이 순서로 써 보세요</b><ol>${e.order.map(o => `<li>${o}</li>`).join('')}</ol><div class="bad"><b>피해야 할 것</b><ul style="margin-top:4px">${e.bad.map(b => `<li>${b}</li>`).join('')}</ul></div>`)}
+  <div>
+    ${ref}
+    <h4>1단계 · 생각 정리 <button class="add" type="button" data-draft="${e.id}">메모를 본문으로 옮기기</button></h4>
+    <div class="g2">${e.prompts.map(([pk, l, ph]) => ta(`${k}.${pk}`, l, ph, 2)).join('')}</div>
+    <h4>2단계 · 소제목과 본문</h4>
+    ${ip(`${k}.title`, '소제목', e.title)}
+    ${ta(`${k}.body`, '본문', '메모를 바탕으로 문장을 이어 써 보세요. 한 문단에 한 가지 이야기만.', 10)}
+    <div class="meter"><div class="bar"><u></u><i id="bar-${e.id}" style="width:0"></i></div><div class="mtxt"><span id="mt-${e.id}"></span><b id="mm-${e.id}"></b></div></div>
+    <div class="checks" id="ck-${e.id}"></div>
+  </div></div>${pager(i)}</section>`;
+}
+function pageSpeech() {
+  const i = PAGES.findIndex(p => p[0] === 'sp'), sp = S.speech;
+  const titles = ESSAYS.map(e => v(S.essays[e.id].title)).filter(Boolean);
+  return `<section class="sheet" id="sp">${head(i)}<div class="cols">
+  ${tip('면접관은 키워드 하나를 기억해요', `<p>1분 자기소개는 자기소개서를 읽는 시간이 아니에요. <b>이름과 나를 보여 주는 한마디</b>를 첫 15초 안에 들려주고, 경험 하나로 증명한 뒤 회사와 연결해 끝내세요.</p><ol><li>인사와 이름, 지원 직무</li><li>나를 한마디로 (키워드)</li><li>증거 경험 하나 (숫자 하나)</li><li>지원동기·직무 연결</li><li>입사 후 다짐과 감사 인사</li></ol><p style="margin:0 0 12px">말은 약 <b>1분에 300자</b>예요. 문장은 짧게, 끝은 “~습니다”로 또렷하게.</p><div class="bad"><b>피해야 할 것</b><ul style="margin-top:4px"><li>학교, 학년, 가족 같은 인적사항 나열</li><li>“성실하고 책임감 있는” 형용사만 늘어놓기</li><li>외운 티가 나는 빠른 말, 1분 넘기기</li><li>자기소개서 문장을 그대로 읽기</li></ul></div>`)}
+  <div>
+    ${titles.length ? `<div class="ref">자기소개서 소제목에서 키워드를 골라 보세요: <b>${titles.map(esc).join(' · ')}</b></div>` : ''}
+    <h4>1단계 · 다섯 칸 채우기 <button class="add" type="button" id="sp-fill">인사 문장 자동으로 넣기</button></h4>
+    ${SPEECH.map(([k, n, t, ph]) => `<div class="sp-row"><div><b>${n}</b><small>${t}</small></div><textarea class="in" data-k="speech.${k}" aria-label="${n}" rows="${k === 'p3' ? 3 : 2}" placeholder="${esc(ph)}">${esc(sp[k])}</textarea></div>`).join('')}
+    <h4>2단계 · 소리 내어 연습하기</h4>
+    <div class="script" id="sp-script"></div>
+    <div class="meter"><div class="bar"><u style="left:73%;width:27%"></u><i id="bar-sp" style="width:0"></i></div><div class="mtxt"><span id="mt-sp"></span><b id="mm-sp"></b></div></div>
+    <div class="checks" id="ck-sp"></div>
+    <div class="timer"><div class="tdig" id="tdig">60</div><div><p>1분 타이머 · 60초가 되면 마무리 인사로 끝내는 연습까지</p><div class="tools" style="margin:0"><button class="btn acc" id="t-go" type="button">시작</button><button class="btn" id="t-reset" type="button">리셋</button></div></div></div>
+    <span class="fl">연습 체크</span>
+    <div class="pchk">${[['c1', '소리 내어 3번 읽기'], ['c2', '휴대폰으로 녹음해 들어 보기'], ['c3', '거울이나 친구 앞에서 말하기']].map(([k, t]) => `<label><input type="checkbox" data-sp="${k}" ${sp[k] ? 'checked' : ''}>${t}</label>`).join('')}</div>
+  </div></div>${pager(i)}</section>`;
+}
+const spText = () => SPEECH.map(([k]) => v(S.speech[k])).filter(Boolean).join(' ');
+function spChecks() {
+  const t = spText(), n = len(t), nm = v(S.basic.nameKo), co = v(S.company).replace(/\(.*?\)/g, '').trim(), fd = v(S.basic.field).replace(/\(.*?\)/g, '').trim();
+  return [[!!nm && t.includes(nm), '이름'], [(!!co && t.includes(co)) || (!!fd && t.includes(fd)), '회사·지원분야'], [/\d/.test(S.speech.p3), '경험에 숫자'], [n >= 220 && n <= 330, '분량 220~330자'], [/감사/.test(S.speech.p5), '감사 인사로 마무리'], [!WEAK.some(([re]) => re.test(t)), '상투어 없음']];
+}
+function pageFin() {
+  const i = PAGES.length - 1;
+  return `<section class="sheet" id="fin">${head(i)}<div class="cols">
+  ${tip('제출 전 마지막 3분', `<ul><li>회사 이름이 다른 회사로 잘못 들어가 있지 않은지</li><li>항목별 글자 수 제한을 넘지 않았는지</li><li>맞춤법은 검사기로 한 번 더: <a href="https://nara-speller.co.kr/speller/" target="_blank" rel="noopener" style="color:inherit">바른 한국어 맞춤법 검사기</a></li><li>소리 내어 읽었을 때 숨이 차는 긴 문장은 둘로 나누기</li><li>지원서의 수상·자격과 자기소개서 내용이 서로 맞는지</li></ul>`)}
+  <div>
+    <h4>작성 현황</h4><div class="sum" id="sum"></div>
+    <h4>확인</h4>
+    <label class="confirm"><input type="checkbox" id="confirm" ${S.confirm ? 'checked' : ''}><span>상기 사항에 허위 사실이 없음을 확인합니다.<br><small style="font-weight:500;color:var(--mute)" id="sign"></small></span></label>
+    <p class="fl" style="margin-top:14px;font-weight:500">Word·PDF로 저장하면 입사지원서와 자기소개서가 양식 순서대로 정리돼요. 1분 면접 스피치는 마지막 장에 연습용 원고로 들어가고, 생각 정리 메모는 들어가지 않아요.</p>
+  </div></div>${pager(i)}</section>`;
+}
+function renderAll() {
+  const cur = curPage();
+  $('main').innerHTML = pageP1() + pageP2() + ESSAYS.map((_, n) => pageEssay(n)).join('') + pageSpeech() + pageFin();
+  $('chips').innerHTML = PAGES.map(([id, n], i) => `<a href="#${id}" id="c-${id}">${i + 1} ${n}</a>`).join('');
+  bindPage(); showPage(cur, false); refresh();
+}
+function bindPage() {
+  $('photo-in').onchange = e => loadPhoto(e.target.files[0]);
+  if ($('photo-del')) $('photo-del').onclick = () => { S.photo = ''; save(); renderAll(); };
+  $('confirm').onchange = e => { S.confirm = e.target.checked; save(); refresh(); };
+  $('p-docx').onclick = e => exportAs('docx', e.currentTarget);
+  bindSend();
+  $('sp-fill').onclick = () => { const nm = v(S.basic.nameKo), co = v(S.company), fd = v(S.basic.field).replace(/\(.*?\)/g, '').trim();
+    if (!nm) { toast('1페이지에 이름을 먼저 적어 주세요'); return; }
+    S.speech.p1 = `안녕하십니까, ${co ? co + ' ' : ''}${fd ? fd + '에 ' : ''}지원한 ${nm}입니다.`; save(); renderAll(); };
+  document.querySelectorAll('[data-sp]').forEach(c => c.onchange = () => { S.speech[c.dataset.sp] = c.checked; save(); refresh(); });
+  $('t-go').onclick = tGo; $('t-reset').onclick = tReset; tShow();
+}
+let tLeft = 60, tRun = null;
+function tShow() { const d = $('tdig'); if (!d) return; d.textContent = tLeft > 0 ? tLeft : '끝'; d.classList.toggle('warn', tLeft <= 10); if ($('t-go')) $('t-go').textContent = tRun ? '일시정지' : tLeft <= 0 ? '다시 시작' : tLeft < 60 ? '계속' : '시작'; }
+function tGo() { if (tRun) { clearInterval(tRun); tRun = null; tShow(); return; } if (tLeft <= 0) tLeft = 60; tRun = setInterval(() => { tLeft--; if (tLeft <= 0) { clearInterval(tRun); tRun = null; toast('60초! 마무리 인사로 끝내는 연습을 해 보세요'); } tShow(); }, 1000); tShow(); }
+function tReset() { clearInterval(tRun); tRun = null; tLeft = 60; tShow(); }
+function loadPhoto(file) {
+  if (!file) return;
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => {
+    const W = 300, H = 400, c = document.createElement('canvas'); c.width = W; c.height = H;
+    const r = Math.max(W / img.width, H / img.height), w = img.width * r, h = img.height * r;
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    S.photo = c.toDataURL('image/jpeg', 0.85); URL.revokeObjectURL(url); save(); renderAll(); toast('사진을 넣었어요');
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); toast('이미지를 읽지 못했어요. JPG나 PNG로 올려 주세요'); };
+  img.src = url;
+}
+
+const len = s => String(s || '').replace(/\r/g, '').length;
+function essayChecks(e) {
+  const x = S.essays[e.id], body = x.body, n = len(body), L = S.limit;
+  const long = body.split(/(?<=[.!?。])\s+/).filter(s => s.length > 90).length;
+  const weak = WEAK.filter(([re]) => re.test(body)).map(w => w[1]);
+  const c = [[has(x.title), '소제목'], [n >= L * 0.8 && n <= L, `분량 ${Math.round(L * 0.8)}~${L}자`], [/\d/.test(body), '숫자·구체적 사례'], [!weak.length, weak.length ? weak.join(', ') : '상투어 없음'], [has(body) && !long, long ? `긴 문장 ${long}개` : '문장 길이']];
+  if (e.id === 'motive') c.push([has(S.company) && body.includes(v(S.company).replace(/\(.*?\)/g, '').trim()), '회사 이름 언급']);
+  return c;
+}
+function refresh() {
+  ESSAYS.forEach(e => {
+    const bar = $('bar-' + e.id); if (!bar) return;
+    const body = S.essays[e.id].body, n = len(body), L = S.limit;
+    bar.style.width = Math.min(100, n / (L * 1.1) * 100) + '%'; bar.classList.toggle('over', n > L);
+    $('mt-' + e.id).textContent = `공백 포함 ${n}자 / ${L}자 · 공백 제외 ${body.replace(/\s/g, '').length}자`;
+    $('mm-' + e.id).textContent = n === 0 ? '메모부터 채워 보세요' : n > L ? `${n - L}자 줄여야 해요` : n < L * 0.8 ? `${Math.round(L * 0.8) - n}자 더 쓰면 좋아요` : '분량이 딱 좋아요';
+    $('ck-' + e.id).innerHTML = essayChecks(e).map(([ok, t]) => `<span class="ck ${ok ? 'ok' : ''}">${ok ? '✓' : '!'} ${esc(t)}</span>`).join('');
+  });
+  if ($('sp-script')) {
+    const t = spText(), n = len(t);
+    $('sp-script').textContent = t;
+    $('bar-sp').style.width = Math.min(100, n / 400 * 100) + '%'; $('bar-sp').classList.toggle('over', n > 330);
+    $('mt-sp').textContent = `공백 포함 ${n}자 · 말하면 약 ${Math.round(n / 5)}초`;
+    $('mm-sp').textContent = n === 0 ? '다섯 칸을 채워 보세요' : n < 220 ? '조금 짧아요. 경험을 한 문장 더' : n <= 330 ? '1분에 딱 맞아요' : '길어요. 경험 설명부터 줄여 보세요';
+    $('ck-sp').innerHTML = spChecks().map(([ok, t]) => `<span class="ck ${ok ? 'ok' : ''}">${ok ? '✓' : '!'} ${esc(t)}</span>`).join('');
+  }
+  const spdone = len(spText()) >= 220 && has(S.speech.p2);
+  const pdone = [has(S.basic.field) && has(S.basic.nameKo) && has(S.basic.phone) && has(S.basic.email), S.edu.some(r => has(r.school)) && (S.certs.some(r => has(r.name)) || S.awards.some(r => has(r.name)) || S.acts.some(r => has(r.name)))];
+  const edone = ESSAYS.map(e => { const x = S.essays[e.id]; return has(x.title) && len(x.body) >= S.limit * 0.6; });
+  const items = [
+    [has(S.basic.field), '지원분야부터 적어 볼까요? 채용공고에 적힌 이름 그대로예요.'],
+    [has(S.basic.nameKo) && has(S.basic.phone), '이름과 연락처를 적어 주세요.'],
+    [has(S.basic.email), '이메일은 이름이 드러나는 단정한 주소로 적어 주세요.'],
+    [!!S.photo, '단정한 교복 사진을 올려 주세요.'],
+    [S.edu.some(r => has(r.school)), '학력 사항에 고등학교부터 적어 보세요.'],
+    [S.certs.some(r => has(r.name)) || S.awards.some(r => has(r.name)) || S.acts.some(r => has(r.name)), '자격증, 수상, 학교활동 중 하나라도 적어 보세요. 자기소개서의 재료가 돼요.'],
+    ...ESSAYS.map((e, i) => [edone[i], `${e.name}: 생각 정리 메모를 채우고 소제목과 본문을 써 보세요.`]),
+    [spdone, '1분 면접 스피치: 다섯 칸을 채우고 소리 내어 읽어 보세요.'],
+    [has(S.company), '지원 회사 이름을 1페이지에 적어 두면 지원동기 점검이 정확해져요.'],
+    [S.confirm, '마지막 페이지에서 허위 사실이 없음을 확인해 주세요.'],
+  ];
+  const done = items.filter(x => x[0]).length, pct = Math.round(done / items.length * 100);
+  $('pct').textContent = pct; $('ring-arc').setAttribute('stroke-dasharray', `${pct / 100 * 314.16} 400`); $('ring-arc').style.opacity = pct ? 1 : 0;
+  const next = items.find(x => !x[0]);
+  $('coach-msg').textContent = next ? next[1] : '모두 완성했어요! Word나 PDF로 저장해 제출하세요.';
+  const pageDone = { p1: pdone[0], p2: pdone[1], sp: spdone, fin: S.confirm }; ESSAYS.forEach((e, i) => pageDone['e' + (i + 1)] = edone[i]);
+  PAGES.forEach(([id]) => $('c-' + id)?.classList.toggle('done', !!pageDone[id]));
+  if ($('sum')) {
+    $('sum').innerHTML = [['입사지원서 · 기본 정보', pdone[0], pdone[0] ? '작성 완료' : '빈칸이 있어요', 'p1'], ['입사지원서 · 학력·자격·활동', pdone[1], pdone[1] ? '작성 완료' : '학력과 활동을 채워 주세요', 'p2'],
+      ...ESSAYS.map((e, i) => { const n = len(S.essays[e.id].body), bad = essayChecks(e).filter(c => !c[0]).length; return [e.name, edone[i] && !bad, `${n}자 / ${S.limit}자 · 점검 ${bad ? bad + '개 남음' : '통과'}`, 'e' + (i + 1)]; }),
+      (() => { const n = len(spText()), bad = spChecks().filter(c => !c[0]).length; return ['1분 면접 스피치', spdone && !bad, `${n}자 · 약 ${Math.round(n / 5)}초 · 점검 ${bad ? bad + '개 남음' : '통과'}`, 'sp']; })()]
+      .map(([t, ok, s, id]) => `<div class="${ok ? 'ok' : 'no'}"><b>${ok ? '✓ ' : ''}${esc(t)}</b><span>${esc(s)}</span><br><button class="del" type="button" data-go="${id}" style="margin-top:6px">고치러 가기</button></div>`).join('');
+    $('sign').textContent = `${dateKo()}   지원자 : ${v(S.basic.nameKo) || '        '} (인)`;
+  }
+  syncMail();
+}
+
+let tSave;
+function save() { clearTimeout(tSave); tSave = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); const d = new Date(); $('saved').textContent = `자동 저장됨 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; } catch (e) { $('saved').textContent = '자동 저장이 안 되는 화면이에요. 끝나면 꼭 파일로 저장하세요'; } }, 400); }
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 2600); };
+const ask = m => new Promise(res => { $('dlg-msg').textContent = m; $('dlg').classList.add('on'); $('dlg-ok').onclick = () => { $('dlg').classList.remove('on'); res(true); }; $('dlg-no').onclick = () => { $('dlg').classList.remove('on'); res(false); }; });
+function grow(t) { if (t.tagName === 'TEXTAREA') { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } }
+const growAll = () => requestAnimationFrame(() => document.querySelectorAll('.sheet:not([hidden]) textarea.in').forEach(grow));
+
+document.addEventListener('input', e => { const k = e.target.dataset?.k; if (!k) return; set(S, k, e.target.value); grow(e.target); save(); refresh(); });
+document.addEventListener('change', e => { const k = e.target.dataset?.k; if (k) { set(S, k, e.target.value); save(); refresh(); } });
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.go) { go(d.go); return; }
+  if (d.add) { S[d.add].push(blank[d.add]()); save(); renderAll(); return; }
+  if (d.del) { if (!(await ask('이 항목을 삭제할까요?'))) return; S[d.del].splice(+d.i, 1); save(); renderAll(); return; }
+  if (d.gender) { S.basic.gender = S.basic.gender === d.gender ? '' : d.gender; save(); renderAll(); return; }
+  if (d.limit) { S.limit = +d.limit; save(); renderAll(); return; }
+  if (d.draft) {
+    const x = S.essays[d.draft], notes = ['a', 'b', 'c', 'd'].map(k => v(x[k])).filter(Boolean);
+    if (!notes.length) { toast('생각 정리 칸을 먼저 채워 주세요'); return; }
+    if (has(x.body) && !(await ask('본문에 이미 글이 있어요. 메모로 바꿀까요?'))) return;
+    x.body = notes.map(t => /[.!?]$/.test(t) ? t : t + '.').join(' '); save(); renderAll(); toast('메모를 옮겼어요. 이제 문장을 자연스럽게 다듬어 보세요');
+  }
+});
+
+// 페이지
+const curPage = () => { const h = (location.hash || '').slice(1); return PAGES.some(p => p[0] === h) ? h : (document.querySelector('.sheet:not([hidden])')?.id || 'p1'); };
+function showPage(id, scroll) {
+  if (!PAGES.some(p => p[0] === id)) id = 'p1';
+  PAGES.forEach(([p]) => { const s = $(p); if (s) s.hidden = p !== id; const c = $('c-' + p); if (c) { if (p === id) c.setAttribute('aria-current', 'page'); else c.removeAttribute('aria-current'); } });
+  if (scroll) window.scrollTo({ top: $('main').getBoundingClientRect().top + window.scrollY - 8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  growAll();
+}
+function go(id) { if ((location.hash || '').slice(1) === id) showPage(id, true); else { try { location.hash = id; } catch (err) { } } setTimeout(() => { if ($(id) && $(id).hidden) showPage(id, true); }, 60); }
+window.addEventListener('hashchange', () => showPage(curPage(), true));
+
+// 예시 / 초기화
+$('b-sample').onclick = async () => {
+  if (!(await ask('예시 학생의 내용으로 채울까요? 지금 적힌 내용은 바뀌어요.'))) return;
+  S = fresh();
+  Object.assign(S.basic, { field: '생산직(전자부품 조립·검사)', nameKo: '김민준', nameHanja: '金敏俊', birth: '2008.03.15', gender: '남', addr: '경기도 ○○시 ○○로 12', email: 'minjun.kim@example.com', phone: '010-0000-0000', emergency: '010-0000-0000 (어머니)', hobby: '고장 난 소형 가전 분해·수리', talent: '납땜, 회로 측정' });
+  S.company = '○○전자';
+  S.edu = [{ period: '2021.03 ~ 2024.02', school: '○○중학교', status: '졸업', major: '-' }, { period: '2024.03 ~ 2027.02', school: '○○공업고등학교', status: '졸업예정', major: '전자과' }];
+  S.awards = [{ name: '교내 과학탐구대회', grade: '은상', date: '2025.11.20', org: '○○공업고등학교장' }];
+  S.certs = [{ name: '전자기기기능사', level: '-', date: '2026.06.10', issuer: '한국산업인력공단' }, { name: '컴퓨터활용능력', level: '2급', date: '2025.09.05', issuer: '대한상공회의소' }];
+  S.vols = [{ period: '2025.07 ~ 2025.12', name: '학습 도우미', org: '○○지역아동센터', hours: '24시간' }];
+  S.acts = [{ name: '전자 동아리(팀장)', period: '2025.03 ~ 2026.02' }, { name: '현장실습 사전교육', period: '2026.09' }];
+  const E = S.essays;
+  Object.assign(E.growth, { a: '중2 때 할아버지가 아끼시던 라디오를 직접 고쳐 본 일', b: '2주 동안 설명서와 강의를 보며 회로를 살폈고 세 번 실패함', c: '원인을 하나씩 확인하면 문제는 반드시 풀린다', d: '실습 때 측정값을 기록하며 원인을 좁히는 습관, 검사 업무에 연결', title: '[고장 난 라디오가 알려 준 끈기]',
+    body: '중학교 2학년 때 할아버지께서 아끼시던 라디오가 고장 났습니다. 버리자는 말에 제가 고쳐 보겠다고 나섰고, 인터넷 강의와 부품 설명서를 찾아보며 2주 동안 매일 저녁 회로를 살폈습니다. 세 번 실패한 끝에 끊어진 납땜 한 곳을 찾아 다시 연결했고, 라디오에서 소리가 났을 때의 기쁨을 아직도 기억합니다. 할아버지께서 "우리 손자가 기술자네"라며 웃으시던 모습은 제가 전자과를 선택한 가장 큰 이유가 되었습니다. 이 경험으로 문제는 원인을 하나씩 확인하면 반드시 풀린다는 것을 배웠습니다. 전자과에 진학한 뒤에도 실습 중 회로가 동작하지 않으면 측정값을 기록하며 원인을 좁혀 가는 습관을 들였습니다. 2학년 회로 실습에서는 이 방법으로 조원들이 포기한 증폭 회로의 불량 저항을 찾아 과제를 기한 안에 제출했습니다. 전자부품 검사 업무에서도 불량의 원인을 끝까지 확인하는 끈기로 품질을 지키겠습니다.' });
+  Object.assign(E.persona, { a: '작업 과정을 기록하는 꼼꼼함', b: '실습 노트 정리로 학기 말 실습 평가 반 1등', c: '꼼꼼함이 지나쳐 작업 속도가 느림', d: '목표 시간을 정해 연습, 납땜 과제 40분에서 25분', title: '[기록하는 꼼꼼함, 속도를 더하는 중]',
+    body: '저의 장점은 작업 과정을 기록하는 꼼꼼함입니다. 전자회로 실습에서 매 수업 측정값과 실수한 부분을 노트에 정리했고, 이 노트 덕분에 같은 실수를 줄여 학기 말 실습 평가에서 반 1등을 했습니다. 친구들이 시험 전에 제 노트를 빌려 갈 만큼 기록은 저의 자랑입니다. 현장실습 사전교육에서도 작업 순서를 체크리스트로 만들어 조원들과 공유했고, 덕분에 우리 조는 재작업 없이 실습을 마쳤습니다. 반면 꼼꼼함이 지나쳐 작업 속도가 느린 것이 단점이었습니다. 이를 고치기 위해 실습마다 목표 시간을 정하고 타이머를 켠 채 작업했고, 처음 40분 걸리던 납땜 과제를 지금은 25분 안에 끝냅니다. 속도를 높이면서도 측정값을 기록하는 습관은 그대로 지켰고, 마지막 1분은 꼭 검토에 씁니다. 입사 후에도 정확성과 속도를 함께 챙기는 작업자가 되겠습니다.' });
+  Object.assign(E.school, { a: '전자 동아리 팀장, 자동 화분 물주기 장치 제작', b: '센서 값이 불안정해 장치가 자주 멈춤', c: '측정 데이터로 배선 불량을 찾아 일주일 연속 작동, 교내 대회 은상', d: '3년 개근, 전자기기기능사 취득', title: '[3년 개근과 전자 동아리 팀장 경험]',
+    body: '고등학교 3년 동안 한 번도 결석하지 않았습니다. 정해진 시간을 지키는 것이 제조 현장의 기본이라고 생각했기 때문입니다. 2학년 때는 전자 동아리 팀장을 맡아 4명의 팀원과 함께 자동 화분 물주기 장치를 만들었습니다. 처음에는 팀원마다 의견이 달라 작업이 늦어졌지만, 매주 금요일 10분 회의로 역할을 나누고 진행 상황을 공유하면서 일정을 맞출 수 있었습니다. 센서 값이 불안정해 장치가 자주 멈췄는데, 제가 측정 데이터를 정리해 배선 접촉 불량을 찾아냈고 다시 연결해 일주일 연속 정상 작동에 성공했습니다. 이 작품으로 교내 과학탐구대회 은상을 받았습니다. 또 전자기기기능사 자격증을 취득하며 부품과 계측기 사용법을 익혔습니다. 6개월 동안 지역아동센터에서 24시간 봉사하며 약속을 지키는 습관도 길렀습니다. 학교에서 쌓은 성실함과 문제 해결 경험을 현장에서 바로 활용하겠습니다.' });
+  Object.assign(E.motive, { a: '○○전자, 정밀 전자부품 제조, 설명회에서 들은 불량 제로 목표', b: '전자기기기능사, 멀티미터·오실로스코프 측정 실습', c: '1년 검사 공정 숙련, 3년 품질 자격증 취득', d: '후배에게 기술을 가르치는 현장 전문가', title: '[작은 부품 하나의 품질을 책임지는 사람]',
+    body: '○○전자는 스마트폰과 자동차에 들어가는 정밀 전자부품을 만드는 회사입니다. 현장실습 설명회에서 불량 제로라는 품질 목표를 듣고 지원을 결심했습니다. 작은 부품 하나의 불량이 완제품 전체의 문제가 된다는 말에서, 원인을 끝까지 확인하는 제 강점이 가장 필요한 곳이라고 느꼈습니다. 이를 위해 전자기기기능사를 취득했고, 멀티미터와 오실로스코프 측정 실습을 꾸준히 해 왔습니다. 회사 홈페이지에서 주요 제품과 품질 인증 현황을 찾아보며, 검사 공정에서는 측정 장비를 정확히 다루는 능력이 중요하다는 것을 알게 되었습니다. 입사 후 1년 안에는 검사 공정과 장비 사용법을 완벽히 익히겠습니다. 선배들의 작업 방식을 먼저 배우고 기록해 빠르게 현장에 적응하겠습니다. 3년 안에는 품질 관련 자격증을 취득하고 불량 원인 분석에 참여하겠습니다. 장기적으로는 후배에게 기술을 가르치는 현장 전문가로 성장하겠습니다.' });
+  Object.assign(S.speech, { p1: '안녕하십니까, ○○전자 생산직에 지원한 김민준입니다.', p2: '저는 문제가 생기면 끝까지 원인을 찾는 사람입니다.',
+    p3: '전자 동아리 팀장으로 자동 화분 물주기 장치를 만들 때 센서가 자꾸 멈췄습니다. 측정값을 20번 넘게 기록해 배선 불량을 찾아냈고, 7일 연속 정상 작동에 성공해 교내 대회 은상을 받았습니다.',
+    p4: '작은 부품 하나의 불량도 놓치지 않는 ○○전자의 품질 목표에서 이 끈기가 가장 필요하다고 생각해 지원했습니다.', p5: '입사 후 검사 공정을 빠르게 익혀 믿고 맡길 수 있는 작업자가 되겠습니다. 감사합니다.' });
+  save(); renderAll(); toast('예시를 채웠어요. 내 이야기로 바꿔 써 보세요');
+};
+$('b-reset').onclick = async () => { if (!(await ask('작성한 내용을 모두 지울까요? 되돌릴 수 없어요.'))) return; S = fresh(); save(); renderAll(); toast('모두 지웠어요'); };
+
+// ---------- 문서 ----------
+const dateKo = () => { const d = new Date(); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; };
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const fname = ext => `입사지원서_자기소개서_${(v(S.basic.nameKo) || '학생').replace(/[\\/:*?"<>|]/g, '')}_${today()}.${ext}`;
+const rows = (arr, keys) => { const r = arr.filter(x => keys.some(k => has(x[k]))).map(x => keys.map(k => v(x[k]))); return r.length ? r : [keys.map(() => '')]; };
+const TABLES = () => [
+  ['학력사항', ['재학기간', '학교명', '졸업구분', '전공(계열)'], rows(S.edu.map(e => ({ ...e, status: has(e.school) ? e.status : '' })), ['period', 'school', 'status', 'major'])],
+  ['수상내역', ['수상명', '등급(위)', '수상연월일', '수여기관'], rows(S.awards, ['name', 'grade', 'date', 'org'])],
+  ['자격사항', ['자격증명', '급수', '취득일', '발행처'], rows(S.certs, ['name', 'level', 'date', 'issuer'])],
+  ['봉사활동', ['일자 또는 기간', '봉사활동 명', '봉사활동 기관', '누계시간'], rows(S.vols, ['period', 'name', 'org', 'hours'])],
+  ['학교활동', ['활동명', '활동기간'], rows(S.acts, ['name', 'period'])],
+];
+const b64buf = u => { const s = atob(u.split(',')[1]); const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
+async function makeDocx() {
+  const D = window.docx; if (!D) throw new Error('Word 변환 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요');
+  const F = 'Malgun Gothic', W = 9600, LB = 'D6EEF0', HD = 'EEF2F7';
+  const run = (t, o = {}) => new D.TextRun({ text: t, font: F, size: o.size || 19, bold: o.bold, color: o.color });
+  const para = (t, o = {}) => new D.Paragraph({ children: [run(t, o)], alignment: o.center ? D.AlignmentType.CENTER : o.right ? D.AlignmentType.RIGHT : undefined, spacing: { after: o.after ?? 20, line: o.line } });
+  const cell = (c, w, o = {}) => new D.TableCell({ width: { size: w, type: D.WidthType.DXA }, rowSpan: o.rs, columnSpan: o.cs, verticalAlign: D.VerticalAlign.CENTER, shading: o.fill ? { fill: o.fill, type: D.ShadingType.CLEAR, color: 'auto' } : undefined, margins: { top: 50, bottom: 50, left: 90, right: 90 },
+    children: Array.isArray(c) ? c : (v(c) ? v(c).split('\n') : ['']).map(l => para(l, { bold: o.bold, center: o.center })) });
+  const L = (t, w, o = {}) => cell(t, w, { bold: true, fill: LB, center: true, ...o });
+  const B = S.basic;
+  const photo = S.photo ? [new D.Paragraph({ alignment: D.AlignmentType.CENTER, children: [new D.ImageRun({ data: b64buf(S.photo), transformation: { width: 105, height: 140 } })] })] : [para('사 진', { center: true, bold: true }), para('교복사진', { center: true, color: 'C00000', size: 17 })];
+  const cw = [1900, 1350, 2700, 1350, 2300];
+  const info = new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: cw, rows: [
+    new D.TableRow({ children: [cell(photo, cw[0], { rs: 6 }), L('성  명', cw[1], { rs: 2 }), cell('(한글) ' + v(B.nameKo), cw[2]), L('생년월일', cw[3]), cell(B.birth, cw[4])] }),
+    new D.TableRow({ children: [cell('(한자) ' + v(B.nameHanja), cw[2]), L('성  별', cw[3]), cell(B.gender, cw[4])] }),
+    new D.TableRow({ children: [L('주  소', cw[1]), cell(B.addr, cw[2] + cw[3] + cw[4], { cs: 3 })] }),
+    new D.TableRow({ children: [L('E-Mail', cw[1]), cell(B.email, cw[2] + cw[3] + cw[4], { cs: 3 })] }),
+    new D.TableRow({ children: [L('핸드폰', cw[1]), cell(B.phone, cw[2]), L('비상연락처', cw[3]), cell(B.emergency, cw[4])] }),
+    new D.TableRow({ children: [L('취  미', cw[1]), cell(B.hobby, cw[2]), L('특  기', cw[3]), cell(B.talent, cw[4])] }),
+  ] });
+  const kids = [para('입  사  지  원  서', { center: true, bold: true, size: 40, after: 160 }),
+    new D.Table({ width: { size: 3700, type: D.WidthType.DXA }, columnWidths: [1300, 2400], alignment: D.AlignmentType.RIGHT, rows: [new D.TableRow({ children: [L('지원분야', 1300), cell(B.field, 2400)] })] }),
+    para('', { after: 60 }), info];
+  for (const [t, h, r] of TABLES()) {
+    const n = h.length, lw = 700, cws = Array(n).fill(Math.floor((W - lw) / n)); cws[n - 1] = W - lw - cws[0] * (n - 1);
+    kids.push(para('', { after: 60 }), new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: [lw, ...cws], rows: [
+      new D.TableRow({ children: [L(t.split('').join('\n'), lw, { rs: r.length + 1 }), ...h.map((x, j) => cell(x, cws[j], { bold: true, fill: HD, center: true }))] }),
+      ...r.map(row => new D.TableRow({ children: row.map((x, j) => cell(x, cws[j], { center: true })) }))] }));
+  }
+  kids.push(para('', { after: 120 }), para('상기 사항에 허위 사실이 없음을 확인합니다.', { center: true }), para(dateKo(), { center: true }), para(`지원자 :  ${v(B.nameKo) || '            '}  (인)`, { right: true }),
+    new D.Paragraph({ children: [new D.PageBreak()] }), para('자  기  소  개  서', { center: true, bold: true, size: 40, after: 200 }));
+  ESSAYS.forEach(e => { const x = S.essays[e.id];
+    kids.push(new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: [1500, W - 1500], rows: [new D.TableRow({ children: [L(e.name, 1500), cell([...(has(x.title) ? [para(v(x.title), { bold: true, after: 80 })] : []), ...(v(x.body) || ' ').split('\n').map(l => para(l, { line: 300, after: 60 }))], W - 1500)] })] }), para('', { after: 80 }));
+  });
+  if (has(spText())) {
+    kids.push(new D.Paragraph({ children: [new D.PageBreak()] }), para('1분 면접 스피치', { center: true, bold: true, size: 36, after: 200 }),
+      new D.Table({ width: { size: W, type: D.WidthType.DXA }, columnWidths: [1900, W - 1900], rows: SPEECH.map(([k, n, t]) => new D.TableRow({ children: [cell([para(n, { bold: true, center: true }), para(t.split(' · ')[0], { center: true, size: 16, color: '5A6888' })], 1900, { fill: LB }), cell(S.speech[k], W - 1900)] })) }),
+      para('', { after: 120 }), para('연습용 전체 원고', { bold: true, after: 80 }), para(spText(), { line: 360 }), para(`공백 포함 ${len(spText())}자 · 약 ${Math.round(len(spText()) / 5)}초`, { size: 16, color: '5A6888' }));
+  }
+  const doc = new D.Document({ styles: { default: { document: { run: { font: F, size: 19 } } } }, sections: [{ properties: { page: { margin: { top: 900, bottom: 900, left: 1150, right: 1150 } } }, children: kids }] });
+  return D.Packer.toBlob(doc);
+}
+function reportEl() {
+  const cs = 'border:1px solid #333;padding:5px 7px;font-size:11.5px;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;vertical-align:middle';
+  const lb = cs + ';background:#d6eef0;font-weight:700;text-align:center;white-space:nowrap';
+  const B = S.basic, e2 = x => esc(v(x));
+  let h = `<div style="width:718px;font-family:'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif;color:#111;background:#fff">
+  <div class="blk"><div style="text-align:center;font-size:26px;font-weight:800;letter-spacing:10px;margin:6px 0 12px">입사지원서</div>
+  <table style="border-collapse:collapse;margin-left:auto;margin-bottom:8px"><tr><td style="${lb}">지원분야</td><td style="${cs};width:200px">${e2(B.field)}</td></tr></table>
+  <table style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:130px"><col style="width:90px"><col><col style="width:90px"><col style="width:150px"></colgroup>
+  <tr><td rowspan="6" style="${cs};text-align:center;padding:4px">${S.photo ? `<img src="${S.photo}" style="width:112px;height:150px;object-fit:cover">` : '<b>사 진</b><br><span style="color:#c00">교복사진</span>'}</td><td rowspan="2" style="${lb}">성 명</td><td style="${cs}">(한글) ${e2(B.nameKo)}</td><td style="${lb}">생년월일</td><td style="${cs}">${e2(B.birth)}</td></tr>
+  <tr><td style="${cs}">(한자) ${e2(B.nameHanja)}</td><td style="${lb}">성 별</td><td style="${cs}">${e2(B.gender)}</td></tr>
+  <tr><td style="${lb}">주 소</td><td colspan="3" style="${cs}">${e2(B.addr)}</td></tr>
+  <tr><td style="${lb}">E-Mail</td><td colspan="3" style="${cs}">${e2(B.email)}</td></tr>
+  <tr><td style="${lb}">핸드폰</td><td style="${cs}">${e2(B.phone)}</td><td style="${lb}">비상연락처</td><td style="${cs}">${e2(B.emergency)}</td></tr>
+  <tr><td style="${lb}">취 미</td><td style="${cs}">${e2(B.hobby)}</td><td style="${lb}">특 기</td><td style="${cs}">${e2(B.talent)}</td></tr></table></div>`;
+  for (const [t, hd, r] of TABLES()) h += `<div class="blk" style="margin-top:10px"><table style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:34px">${hd.map(() => '<col>').join('')}</colgroup><tr><td rowspan="${r.length + 1}" style="${lb};white-space:normal;line-height:1.3">${t.split('').join('<br>')}</td>${hd.map(x => `<td style="${cs};background:#eef2f7;font-weight:700;text-align:center">${esc(x)}</td>`).join('')}</tr>${r.map(row => `<tr>${row.map(x => `<td style="${cs};text-align:center;height:24px">${esc(x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  h += `<div class="blk" style="text-align:center;font-size:13px;margin-top:14px;line-height:1.9">상기 사항에 허위 사실이 없음을 확인합니다.<br>${dateKo()}<div style="text-align:right">지원자 : ${e2(B.nameKo) || '&nbsp;'.repeat(16)} (인)</div></div>
+  <div class="html2pdf__page-break"></div><div style="text-align:center;font-size:26px;font-weight:800;letter-spacing:10px;margin:6px 0 14px">자기소개서</div>`;
+  ESSAYS.forEach(e => { const x = S.essays[e.id]; h += `<table class="blk" style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:10px"><colgroup><col style="width:110px"><col></colgroup><tr><td style="${lb};white-space:normal">${esc(e.name)}</td><td style="${cs};vertical-align:top;padding:10px 12px;font-size:12.5px;line-height:1.75;white-space:pre-wrap">${has(x.title) ? `<b>${e2(x.title)}</b>\n` : ''}${e2(x.body)}</td></tr></table>`; });
+  if (has(spText())) {
+    h += `<div class="html2pdf__page-break"></div><div style="text-align:center;font-size:22px;font-weight:800;margin:6px 0 14px">1분 면접 스피치</div><table class="blk" style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:130px"><col></colgroup>${SPEECH.map(([k, n, t]) => `<tr><td style="${lb};white-space:normal">${esc(n)}<br><span style="font-weight:500;font-size:10px;color:#5a6888">${esc(t.split(' · ')[0])}</span></td><td style="${cs};font-size:12.5px">${e2(S.speech[k])}</td></tr>`).join('')}</table>
+    <div class="blk" style="margin-top:14px"><div style="font-size:13px;font-weight:700;margin-bottom:6px">연습용 전체 원고</div><div style="border:1px solid #333;padding:12px 14px;font-size:14px;line-height:1.9">${esc(spText())}</div><div style="font-size:11px;color:#5a6888;margin-top:4px">공백 포함 ${len(spText())}자 · 약 ${Math.round(len(spText()) / 5)}초</div></div>`;
+  }
+  const el = document.createElement('div'); el.innerHTML = h + '</div>'; return el.firstElementChild;
+}
+async function makePdf() {
+  if (!window.html2pdf) throw new Error('PDF 변환 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요');
+  return window.html2pdf().set({ margin: [10, 10, 12, 10], image: { type: 'jpeg', quality: 0.95 }, html2canvas: { scale: 2, backgroundColor: '#ffffff' }, jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['.blk', 'tr'] } }).from(reportEl()).outputPdf('blob');
+}
+const dlP = window.claude?.use ? window.claude.use('downloads').catch(() => null) : Promise.resolve(null);
+async function deliver(name, blob) {
+  let dl = null; try { dl = await Promise.race([dlP, new Promise(r => setTimeout(() => r(null), 3000))]); } catch (e) { dl = null; }
+  if (dl) { try { await dl.save({ filename: name, data: blob }); toast('저장했어요: ' + name); return; } catch (e) { if (e?.code === 'declined') { toast('저장을 취소했어요'); return; } if (e?.code === 'rate_limited') { toast('잠시 후 다시 눌러 주세요'); return; } if (e?.code === 'host_unavailable') { toast('이 앱에서는 저장할 수 없어요. 브라우저나 PC에서 열어 주세요'); return; } } }
+  const url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); toast('파일을 내려받았어요');
+}
+async function exportAs(kind, btn) {
+  const label = btn.textContent; btn.disabled = true; btn.textContent = '만드는 중…';
+  try { await deliver(fname(kind), kind === 'docx' ? await makeDocx() : await makePdf()); } catch (e) { toast(e?.message || '파일을 만들지 못했어요'); } finally { btn.disabled = false; btn.textContent = label; }
+}
+['b', 'f', 'm'].forEach(p => { $(p + '-docx').onclick = e => exportAs('docx', e.currentTarget); $(p + '-pdf').onclick = e => exportAs('pdf', e.currentTarget); });
+
+// Gmail 전송
+const mailParts = () => { const who = v(S.basic.nameKo) || '학생'; return { su: `[입사지원서·자기소개서] ${who}${has(S.basic.field) ? ' (' + v(S.basic.field) + ')' : ''}`, body: `이름: ${who}\n지원분야: ${v(S.basic.field) || '-'}\n지원 회사: ${v(S.company) || '-'}\n\n입사지원서와 자기소개서 파일을 첨부합니다.` }; };
+const gmailUrl = () => { const { su, body } = mailParts(); return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(MAIL)}&su=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`; };
+function syncMail() { const g = gmailUrl(), { su, body } = mailParts(); document.querySelectorAll('.gsend').forEach(a => { a.href = g; }); $('m-gmail').href = g; $('m-open').href = `mailto:${MAIL}?subject=${encodeURIComponent(su)}&body=${encodeURIComponent(body)}`; }
+function bindSend() { document.querySelectorAll('.gsend').forEach(a => { if (a._b) return; a._b = 1; a.addEventListener('click', () => { syncMail(); setTimeout(() => { $('mail').classList.add('on'); $('m-docx').focus(); }, 0); }); }); }
+$('m-gmail').addEventListener('click', syncMail);
+$('m-close').onclick = () => $('mail').classList.remove('on');
+$('mail').addEventListener('click', e => { if (e.target.id === 'mail') $('mail').classList.remove('on'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') $('mail').classList.remove('on'); });
+$('m-copy').onclick = async () => { try { await navigator.clipboard.writeText(MAIL); toast('주소를 복사했어요'); } catch (e) { toast('복사가 막혀 있어요. 주소를 직접 적어 주세요: ' + MAIL); } };
+
+function start(data) {
+  let saved = data && Object.keys(data).length ? data : null;
+  if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { saved = null; } }
+  S = saved ? merge(fresh(), saved) : fresh();
+  renderAll();
+}
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
